@@ -1,0 +1,28 @@
+{% extends 'admin_panel/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ request.user.username }}</h1>
+<p>Role: {{ request.user.role|title }}</p>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-light p-3 mb-3">
+            <h5>Total Tasks</h5>
+            <p>{{ total_tasks }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light p-3 mb-3">
+            <h5>Completed Tasks</h5>
+            <p>{{ completed_tasks }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light p-3 mb-3">
+            <h5>Total Users</h5>
+            <p>{{ total_users }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

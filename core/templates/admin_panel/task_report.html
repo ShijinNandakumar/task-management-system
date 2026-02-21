@@ -1,0 +1,41 @@
+{% extends 'admin_panel/base.html' %}
+{% block title %}Task Reports{% endblock %}
+
+{% block content %}
+<h2>Task Completion Reports</h2>
+
+{% if request.user.role != 'admin' and request.user.role != 'superadmin' %}
+<p class="text-danger">You do not have permission to view this page.</p>
+{% else %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Assigned To</th>
+            <th>Status</th>
+            <th>Completion Report</th>
+            <th>Worked Hours</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+            {% if task.status == 'completed' %}
+            <tr>
+                <td>{{ task.id }}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.assigned_to.username }}</td>
+                <td>{{ task.status }}</td>
+                <td>{{ task.completion_report }}</td>
+                <td>{{ task.worked_hours }}</td>
+            </tr>
+            {% endif %}
+        {% empty %}
+        <tr><td colspan="6">No completed tasks found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endif %}
+{% endblock %}
